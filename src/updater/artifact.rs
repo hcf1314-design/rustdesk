@@ -110,9 +110,9 @@ pub(super) fn verified_update_artifact_from_release_page_url(
     query: &UpdateArtifactQuery<'_>,
 ) -> ResultType<VerifiedUpdateArtifact> {
     // [CUSTOM] 定制版走自建更新站点：版本页 URL 形如
-    //   https://ak.ahwt.xyz:21120/rustdesk/releases/tag/1.5.3
+    //   https://ak.ahwt.xyz:21120/rustdesk/releases/tag/1.5.1
     // 对应安装包固定为
-    //   https://ak.ahwt.xyz:21120/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe
+    //   https://ak.ahwt.xyz:21120/rustdesk/releases/download/1.5.1/rustdesk-1.5.1-x86_64.exe
     // 不做官方 ed25519 元数据校验（我们无法用官方私钥签名），改由「HTTPS + 站点自控 + 下载后
     // 本地计算 SHA256 交给安装流程复核」保证完整性。
     if crate::common::CUSTOM_UPDATE_CHANNEL {
@@ -136,8 +136,8 @@ pub(super) fn verified_update_artifact_from_release_page_url(
 }
 
 // [CUSTOM] 自建更新站点：把「版本页 URL」展开成实际安装包 artifact。
-// 版本页形如 https://ak.ahwt.xyz:21120/rustdesk/releases/tag/1.5.3
-// 安装包固定为 .../rustdesk/releases/download/1.5.3/rustdesk-1.5.3-<arch>.<format>
+// 版本页形如 https://ak.ahwt.xyz:21120/rustdesk/releases/tag/1.5.1
+// 安装包固定为 .../rustdesk/releases/download/1.5.1/rustdesk-1.5.1-<arch>.<format>
 fn custom_update_artifact_from_release_page_url(
     release_page_url: &str,
     query: &UpdateArtifactQuery<'_>,
