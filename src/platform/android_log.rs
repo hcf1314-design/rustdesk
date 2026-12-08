@@ -25,12 +25,11 @@ const DEFAULT_LOG_FILE_COUNT: usize = 90;
 // The first bridge request initializes Kotlin's persisted log-folder selection.
 static PUBLIC_LOGS_ENABLED: AtomicBool = AtomicBool::new(true);
 
-// JNI symbol name is bound to the Kotlin package of DocumentLogs.
-// Custom build changed the application package com.carriez.flutter_hbb -> com.ahwt.remote,
-// so the exported symbol must match the new Kotlin class package, otherwise startup
-// crashes with UnsatisfiedLinkError when MainApplication constructs DocumentLogs.
+// Upstream 1.5.5 routes this through the ffi.FFI bridge (package `ffi`), which is
+// independent of the application package. Custom build keeps this upstream symbol so
+// the renamed package com.ahwt.remote does not break JNI resolution.
 #[no_mangle]
-pub extern "system" fn Java_com_ahwt_remote_DocumentLogs_setEnabled(
+pub extern "system" fn Java_ffi_FFI_setDocumentLogsEnabled(
     _env: jni::JNIEnv,
     _instance: jni::objects::JObject,
     enabled: jni::sys::jboolean,
